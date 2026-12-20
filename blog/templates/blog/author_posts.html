@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head><meta charset="UTF-8"><title>Пости автора {{ author.name }}</title></head>
+<body>
+    <p><a href="{% url 'post_list' %}">← До всіх постів</a></p>
+    <h1>{{ author.name }}</h1>
+    <p>{{ author.bio }}</p>
+    <hr>
+    <h2>Пости автора</h2>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a>
+                ({{ post.published_date|date:"d.m.Y" }})
+            </li>
+        {% empty %}
+            <li>У цього автора ще немає постів.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

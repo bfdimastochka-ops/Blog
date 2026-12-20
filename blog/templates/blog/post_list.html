@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head><meta charset="UTF-8"><title>Блог</title></head>
+<body>
+    <h1>Усі пости</h1>
+    {% for post in posts %}
+        <article>
+            <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+            <p>
+                {{ post.published_date|date:"d.m.Y H:i" }}
+                {% if post.published_recently %}<strong>(Новий)</strong>{% endif %}
+                {% if post.author %}| Автор: <a href="{% url 'author_posts' post.author.pk %}">{{ post.author.name }}</a>{% endif %}
+            </p>
+        </article>
+    {% empty %}
+        <p>Постів поки немає.</p>
+    {% endfor %}
+</body>
+</html>
